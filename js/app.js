@@ -238,31 +238,54 @@ function mostrarProductosPagina(){
     actualizarPaginacion();
 
 }
-function resolverRutasImagen(producto){
+const carpetasImagenes = ["imagenes", "imagenes2", "imagenes3"];
 
-    const rutaOriginal =
-        producto && producto.imagen
-            ? String(producto.imagen).trim()
-            : "";
+function resolverRutasImagen(rutaImagen){
 
-    if(!rutaOriginal){
-        return {
-            principal: "",
-            alternativa: ""
-        };
+    const ruta = String(rutaImagen || "").trim();
+    if(!ruta) return [];
+
+    const local = ruta.match(/^(?:\.\/|\/+)?(imagenes[23]?)\/(.+)$/);
+    if(!local) return [ruta];
+
+    const [, carpetaOriginal, archivo] = local;
+    return [
+        carpetaOriginal,
+        ...carpetasImagenes.filter(carpeta => carpeta !== carpetaOriginal)
+    ].map(carpeta => `${carpeta}/${archivo}`);
+
+}
+
+function mostrarImagenProducto(tarjeta, nombre, rutaImagen){
+
+    const rutas = resolverRutasImagen(rutaImagen);
+    const sinImagen = document.createElement("div");
+    sinImagen.className = "sin-imagen";
+    sinImagen.textContent = "Sin imagen";
+
+    const anterior = tarjeta.firstElementChild;
+    if(rutas.length === 0){
+        anterior.replaceWith(sinImagen);
+        return;
     }
 
-    const rutaSinBarra = rutaOriginal.replace(/^\/+/, "");
+    const imagen = document.createElement("img");
+    imagen.loading = "lazy";
+    imagen.alt = nombre;
 
-    const alternativa =
-        rutaSinBarra.startsWith("imagenes/")
-            ? rutaSinBarra.replace(/^imagenes\//, "imagenes2/")
-            : "";
+    let indice = 0;
+    imagen.addEventListener("error", () => {
+        if(imagen.parentElement !== tarjeta) return;
+        indice++;
+        if(indice < rutas.length){
+            imagen.src = rutas[indice];
+        } else {
+            imagen.replaceWith(sinImagen);
+        }
+    });
 
-    return {
-        principal: rutaOriginal,
-        alternativa
-    };
+    anterior.replaceWith(imagen);
+    imagen.src = rutas[indice];
 
 }
 function obtenerInformacion(item){
@@ -316,28 +339,10 @@ function mostrarProductos(lista){
                 obtenerInformacion(v) !== ""
             ));
 
-        const { principal, alternativa } = resolverRutasImagen(producto);
-
         tarjeta.innerHTML = `
 
-            ${
-                principal ?
+            <div class="sin-imagen"></div>
 
-                `<img
-                    src="${principal}"
-                    loading="lazy"
-                    alt="${producto.nombre}"
-                    data-fallback="${alternativa || ''}"
-                    onerror="this.onerror=null; const fallback=this.getAttribute('data-fallback'); if(fallback && this.getAttribute('src') !== fallback){ this.src=fallback; } else { this.outerHTML='<div class=sin-imagen>Sin imagen</div>'; }"
-                >`
-
-                :
-
-                `<div class="sin-imagen">
-                    Sin imagen
-                </div>`
-            }
-            
             <div class="card-body">
             
                 <h3>${producto.nombre}</h3>
@@ -453,6 +458,8 @@ function mostrarProductos(lista){
 
         `;
 
+        mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
+
         const boton =
             tarjeta.querySelector(
                 "button"
@@ -550,9 +557,6 @@ function mostrarProductos(lista){
                     "button"
                 );
 
-            const imagen =
-                tarjeta.querySelector("img");
-
             selector.addEventListener(
                 "change",
                 () => {
@@ -579,8 +583,12 @@ function mostrarProductos(lista){
                         boton.dataset.unidad = variante.unidad;
                     }
 
-                    if(variante && imagen){
-                        imagen.src = variante.imagen || producto.imagen || "";
+                    if(variante){
+                        mostrarImagenProducto(
+                            tarjeta,
+                            variante.nombre || producto.nombre,
+                            variante.imagen || producto.imagen
+                        );
                     }
 
                     const btnInfo = tarjeta.querySelector('.btnInfo');
