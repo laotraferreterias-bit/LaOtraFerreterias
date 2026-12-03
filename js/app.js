@@ -238,6 +238,286 @@ function mostrarProductosPagina(){
     actualizarPaginacion();
 
 }
+const cartasPintura = {
+    "DG": {
+        nombre: "Esmalte DG",
+        tonos: [
+            ["Amarillo seguridad", "#f6a813", "3016"],
+            ["Amarillo Caterpillar", "#f9b528", "3065"],
+            ["Amarillo óxido", "#a66e14", "3062"],
+            ["Oro", "#948044", "3097"],
+            ["Plata", "#c1c1c1", "3098"],
+            ["Naranja", "#e73f1d", "3017"],
+            ["Rojo cardenal", "#951913", "3018"],
+            ["Rojo Coca", "#aa1915", "3067"],
+            ["Rojo óxido", "#751710", "3022"],
+            ["Gris Yucatán", "#7d7d7d", "3015"],
+            ["Marrón", "#62130e", "3060"],
+            ["Rojo rústico", "#8e2313", "3096"],
+            ["Azul Prusia", "#1e1f41", "3079"],
+            ["Azul eléctrico", "#004b8f", "3108"],
+            ["Azul Pepsi", "#01508c", "3068"],
+            ["John Deere", "#315c27", "3066"],
+            ["Verde orgánico", "#035d3a", "3061"],
+            ["Café anodizado", "#775d42", "3057"],
+            ["Chocolate", "#22160e", "3059"],
+            ["Chocolate mate", "#29180e", "3055"],
+            ["Bronce", "#af7146", "3099"],
+            ["Blanco ostión", "#f4eedb", "3070"],
+            ["Blanco", "#ffffff", ""]
+        ]
+    },
+    "DIAMACRIL": {
+        nombre: "Diamacril",
+        tonos: [
+            ["Blanco ostión", "#eaeadf", "508"],
+            ["Piñón", "#c1b7b1", "504"],
+            ["Amarillo napolitano", "#e5a86d", "537"],
+            ["Mostaza", "#ae7e11", "521"],
+            ["Naranja fuego", "#ed6317", "530"],
+            ["Champaña", "#eadbbc", "507"],
+            ["Marfil", "#f5d9be", "502"],
+            ["Verde tierno", "#a5c175", "538"],
+            ["Amarillo concentrado", "#f2e600", "505"],
+            ["Rojo cardenal", "#e72e43", "517"],
+            ["Crema", "#f9e3b2", "503"],
+            ["Azul verde", "#6bc4c1", "522"],
+            ["Verde básico", "#047b65", "531"],
+            ["Verde manzana", "#d3e5bb", "514"],
+            ["Rojo indio", "#843e1d", "527"],
+            ["Rosa mexicano", "#de73ac", "533"],
+            ["Lila", "#b783b9", "524"],
+            ["Verde bosque", "#0c4c24", "526"],
+            ["Tangerina", "#e29849", "539"],
+            ["Violeta", "#58338b", "532"],
+            ["Azul rey", "#283474", "529"],
+            ["Azul Olimpia", "#7bacc0", "525"],
+            ["Cocoa", "#41251c", "528"],
+            ["Blanco", "#ffffff", ""],
+            ["Negro", "#161616", ""]
+        ]
+    },
+    "DIAMALUXE": {
+        nombre: "Diamaluxe",
+        tonos: [
+            ["Verde tierno", "#c4cf01", "731"],
+            ["Crema", "#fed988", "709"],
+            ["Champaña", "#faeac0", "711"],
+            ["Verde Cordova", "#56ab6e", "724"],
+            ["Blanco reflexión", "#f3f6e7", "766"],
+            ["Verde Aruba", "#7eb523", "748"],
+            ["Olivo", "#7c9369", "768"],
+            ["Amarillo napolitano", "#f3b355", "713"],
+            ["Paja", "#fee6ac", "763"],
+            ["Verde bosque", "#014638", "702"],
+            ["Rojo intenso", "#df0211", "704"],
+            ["Tangerina", "#ec8d40", "722"],
+            ["Naranja", "#e1592c", "707"],
+            ["Gris sombra", "#ccd2d4", "764"],
+            ["Turquesa", "#00959b", "765"],
+            ["Violeta", "#061d65", "705"],
+            ["Amarillo concentrado", "#ffeb00", "703"],
+            ["Uva", "#825a9a", "752"],
+            ["Rosa mexicano", "#d53c79", "716"],
+            ["Rojo escarlata", "#940e27", "753"],
+            ["Verde claro", "#c4e1c5", "749"],
+            ["Azul intenso", "#014280", "706"],
+            ["Alpino", "#396f8f", "745"],
+            ["Blanco ostión", "#f6f0de", "708"],
+            ["Mostaza", "#ca9842", "720"],
+            ["Chocolate", "#5e4237", "754"],
+            ["Rojo óxido", "#923c2b", "721"],
+            ["Azul griego", "#038ac8", "718"],
+            ["Azul cielo", "#90cfe0", "746"],
+            ["Azul colonial", "#1d4092", "723"],
+            ["Durazno", "#f5c489", "719"],
+            ["Blanco", "#ffffff", "700"],
+            ["Negro", "#161616", "701"]
+        ]
+    },
+    "DIAMANTE": {
+        nombre: "Diamacolor",
+        tonos: [
+            ["Naranja básico", "#e6361b", "137"],
+            ["Rojo básico", "#e6241d", "135"],
+            ["Verde básico", "#007839", "138"],
+            ["Azul básico", "#054d97", "136"],
+            ["Violeta básico", "#432684", "139"],
+            ["Amarillo básico", "#ffea22", "134"],
+            ["Napolitano", "#cc9228", "128"],
+            ["Salmón", "#f7b7a6", "108"],
+            ["Verde suave", "#a3d3be", "118"],
+            ["Turquesa", "#67c1ba", "117"],
+            ["Marfil", "#f4e49c", "103"],
+            ["Capuchino", "#776249", "129"],
+            ["Ocre", "#875e26", "121"],
+            ["Azul verde", "#72c6c8", "116"],
+            ["Azul griego", "#6d9caf", "119"],
+            ["Amarillo", "#f9ec6a", "106"],
+            ["Naranja", "#ee725f", "107"],
+            ["Verde tierno", "#86bf5c", "122"],
+            ["Blanco ostión", "#e0ddd5", "111"],
+            ["Rosa mexicano", "#ee8fb6", "115"],
+            ["Rojo óxido", "#50160e", "120"],
+            ["Blanco", "#ffffff", "100"]
+        ]
+    },
+    "Barniz": {
+        nombre: "Barniz entintado",
+        tonos: [
+            ["Roble claro", "#9a4215", ""],
+            ["Roble oscuro", "#6e2c12", ""],
+            ["Caoba", "#e47634", ""],
+            ["Nogal", "#785a14", ""],
+            ["Cedro", "#ac4c3f", ""],
+            ["Chocolate", "#22100b", ""],
+            ["Transparente", "transparent", ""]
+        ]
+    },
+    "D-50": {
+        nombre: "Esmalte D-50",
+        tonos: [
+            ["Blanco ostión", "#dccb9c", "063"],
+            ["Crema capricho", "#fdd157", "053"],
+            ["Amarillo limón", "#ffd301", "084"],
+            ["Amarillo intenso", "#f9bc02", "054"],
+            ["Café tabaco", "#513d2b", "071"],
+            ["Verde tierno", "#ccbd03", "082"],
+            ["Mostaza", "#a87920", "065"],
+            ["Chocolate", "#34281a", "086"],
+            ["Verde limón", "#62a330", "088"],
+            ["Café claro", "#664424", "075"],
+            ["Uva", "#4e3461", "087"],
+            ["Turquesa real", "#23ab86", "060"],
+            ["Naranja fuego", "#e65b14", "066"],
+            ["Azul marino", "#011e32", "070"],
+            ["Verde esmeralda", "#276038", "067"],
+            ["Azul cielo", "#9bbdad", "089"],
+            ["Rojo", "#bc072d", "068"],
+            ["Azul ártico", "#006281", "080"],
+            ["Gris maquinaria", "#6f7b77", "079"],
+            ["Rojo teja", "#943d21", "069"],
+            ["Blanco", "#ffffff", "050"],
+            ["Negro", "#161616", "051"]
+        ]
+    },
+    "D-500": {
+        nombre: "Esmalte D-500",
+        tonos: [
+            ["Rosa colonial", "#e15478", "5042"],
+            ["Azul cielo", "#79c4c4", "5017"]
+        ]
+    },
+    "DECO": {
+        nombre: "Decoflex",
+        tonos: [
+            ["Marfil", "#faf8c9", ""],
+            ["Crema", "#f4ddb7", ""],
+            ["Ocre", "#ecc37a", ""],
+            ["Violeta", "#e8c7eb", ""],
+            ["Azul verde", "#69c3cb", ""],
+            ["Salmón", "#ecc6b3", ""],
+            ["Piñón", "#cfc1b5", ""],
+            ["Durazno", "#eeccb0", ""],
+            ["Blanco ostión", "#d8d6c9", ""],
+            ["Verde suave", "#96e3cd", ""],
+            ["Azul mar", "#7ccce3", ""],
+            ["Turquesa", "#70d2c5", ""],
+            ["Rosa mexicano", "#f4c4d2", ""],
+            ["Rojo óxido", "#9e4a49", ""],
+            ["Azul griego", "#60b6e4", ""],
+            ["Flamingo", "#ebc0c1", ""],
+            ["Verde tierno", "#82c298", ""],
+            ["Blanco", "#ffffff", ""]
+        ]
+    }
+};
+
+const tonosPinturaPorLinea = {
+    "DG": {"3355": 22, "3356": -1, "3607": 9, "4529": 0, "4575": 6, "4743": 8, "8691": 19, "4530": 17, "4029": -1, "4744": 18, "3675": 10, "8429": 16, "4531": -1, "4576": 1, "4577": 15, "8430": 7, "4578": 14, "5309": -1, "5495": 11, "4932": 3, "4933": 4, "4532": 20, "8428": 13, "7126": 6, "6246": 8, "5624": 0, "3819": 22, "3928": -1, "6542": 18, "4118": -1, "4579": 1, "4580": 15, "6906": 21, "5669": 13},
+    "DIAMACRIL": {"4363": 23, "4741": 6, "7326": 10, "4232": 1, "4013": 8, "4175": 5, "5776": 0, "8685": 13, "4014": 9, "7308": 3, "8686": 11, "4173": 16, "4323": 21, "7309": 14, "4362": 22, "4015": 20, "4016": 4, "4017": 12, "4018": 19, "4019": 15, "4574": -1, "8687": -1, "7537": 2, "5710": 7, "5711": 18, "4236": 23, "4237": 24, "5724": 6, "2520": 1, "4020": 8, "8688": 13, "4021": 9, "2527": 11, "4403": 16, "8689": 17, "4561": 22, "4022": 20, "4023": 4, "4024": 12, "4025": 19, "4026": 15, "8690": -1, "5712": 7, "5713": 18},
+    "DIAMALUXE": {"7256": 31, "7257": 16, "7258": 1, "1986": 18, "7259": 30, "1989": 11, "7260": 29, "7261": 28, "7262": 5, "7263": 13, "7264": 14, "2485": 7, "7211": 31, "7212": 16, "7265": 1, "4303": 2, "5678": 7, "7213": 18, "7266": 27, "7267": 30, "7214": 11, "7215": 29, "7216": 3, "7217": 22, "7218": 5, "7219": 14},
+    "DIAMANTE": {"5308": 21, "6783": 10, "6785": 16, "6786": 7, "5868": 9, "7127": 14, "5494": 20, "7185": 12, "5870": 17, "5871": 6, "4003": 5, "4004": 1, "4008": 3, "4005": 0, "4007": 2, "4009": 4, "5869": -1, "5897": -1, "6784": -1, "7767": 19, "5261": 21, "6788": 7, "7768": 19, "6781": 13, "5863": 9, "8684": 8, "7128": 14, "5865": 17, "5866": 6, "8683": 11, "4006": 5, "4010": 1, "4929": 3, "4011": 0, "4012": 2, "4930": 4, "5864": -1, "5867": -1, "6787": 8, "8692": 13, "8693": 11},
+    "Barniz": {"2490": 6, "2491": 0, "2492": 1, "2493": 2, "2495": 4, "2484": 6, "2488": 5},
+    "D-50": {"2449": 20, "2450": 21, "2453": 3, "2455": 11, "4742": 0, "2457": -1, "2459": -1, "2460": 19, "2461": 13, "2462": 9, "2465": 18, "2466": 17, "2467": 5, "4524": 2, "4525": 10, "4028": 8, "5674": -1, "2458": 14, "2430": 20, "2431": 21, "2434": 3, "2435": -1, "2436": 11, "2438": -1, "2440": -1, "2441": 19, "2442": 13, "2444": -1, "2443": 9, "2446": 18, "2447": 17, "2448": 5, "4526": 2, "4527": 10, "4581": 8, "2439": 14, "5898": 15, "5673": -1, "2468": 20, "2474": 21, "2471": 11, "5307": 0, "2472": 12, "2473": 16, "2469": 13, "5227": 9, "4030": 18, "2477": 17, "5670": -1, "5725": 2, "5902": -1, "5901": 15, "5899": -1, "2478": 20, "2479": 21, "2480": 11, "2481": 12, "2483": 17},
+    "D-500": {"3966": -1, "8694": 1, "8431": -1, "8737": 1},
+    "DECO": {"2521": 17, "2522": 0, "2523": 1, "3541": 2, "2524": 6, "2525": 7, "2526": 8, "2529": 12, "2531": 15, "2532": 3, "2533": 4, "2534": 5, "2535": 9, "2536": 10, "2537": 11, "2538": 13, "4001": 14, "3964": 16, "2540": 17, "2541": 0, "2542": 1, "4573": 2, "2543": 6, "2544": 7, "2545": 8, "2548": 12, "2549": -1, "2550": 15, "2551": 3, "2552": 4, "2553": 5, "2554": 9, "2555": 10, "2556": 11, "2557": 13, "2558": 14, "3965": 16, "5667": -1}
+};
+
+const tonosPinturaPorCodigo = new Map(
+    Object.entries(tonosPinturaPorLinea).flatMap(([linea, tonos]) =>
+        Object.entries(tonos).map(([codigo, indice]) => [codigo, [linea, indice]])
+    )
+);
+
+function crearMuestraPintura([nombre, color, codigo]) {
+    const muestra = document.createElement("span");
+    muestra.className = "pintura-muestra";
+
+    const recuadro = document.createElement("span");
+    recuadro.className = "pintura-recuadro";
+    recuadro.setAttribute("aria-hidden", "true");
+    if (color === "transparent") {
+        recuadro.classList.add("pintura-transparente");
+    } else {
+        recuadro.style.backgroundColor = color;
+    }
+
+    const etiqueta = document.createElement("span");
+    etiqueta.textContent = nombre;
+
+    if (codigo) {
+        const referencia = document.createElement("small");
+        referencia.textContent = codigo;
+        etiqueta.append(referencia);
+    }
+
+    muestra.append(recuadro, etiqueta);
+    return muestra;
+}
+
+function actualizarTonoPintura(tarjeta, codigo) {
+    const indicador = tarjeta.querySelector(".pintura-tono");
+    if (!indicador) return;
+
+    const [linea, indice] = tonosPinturaPorCodigo.get(String(codigo)) || [];
+    const tono = cartasPintura[linea]?.tonos[indice];
+    indicador.hidden = !tono;
+    indicador.replaceChildren(...(tono ? [crearMuestraPintura(tono)] : []));
+}
+
+function agregarCartaPintura(tarjeta, codigo) {
+    const [linea] = tonosPinturaPorCodigo.get(String(codigo)) || [];
+    const carta = cartasPintura[linea];
+    if (!carta) return;
+
+    const indicador = document.createElement("div");
+    indicador.className = "pintura-tono";
+    indicador.setAttribute("aria-live", "polite");
+    tarjeta.querySelector(".card-body h3").after(indicador);
+    actualizarTonoPintura(tarjeta, codigo);
+
+    const detalles = document.createElement("details");
+    detalles.className = "pintura-carta";
+
+    const resumen = document.createElement("summary");
+    resumen.textContent = "Carta de colores · " + carta.nombre;
+
+    const lista = document.createElement("ul");
+    lista.className = "pintura-lista";
+    carta.tonos.forEach(tono => {
+        const elemento = document.createElement("li");
+        elemento.append(crearMuestraPintura(tono));
+        lista.append(elemento);
+    });
+
+    const nota = document.createElement("p");
+    nota.className = "pintura-nota";
+    nota.textContent = "Tonos aproximados. Los colores para cotizar están en las opciones de esta presentación.";
+    detalles.append(resumen, lista, nota);
+    tarjeta.querySelector(".card-body").append(detalles);
+}
+
 const carpetasImagenes = ["imagenes", "imagenes2", "imagenes3"];
 
 function resolverRutasImagen(rutaImagen){
@@ -329,6 +609,8 @@ function mostrarProductos(lista){
 
         tarjeta.className = "card";
 
+        const tieneCartaPintura = producto.categoria === "PINTURA" && tonosPinturaPorCodigo.has(String(producto.codigo));
+
         const infoInicial = tieneVariantes
             ? obtenerInformacion(producto.variantes[0])
             : obtenerInformacion(producto);
@@ -348,7 +630,7 @@ function mostrarProductos(lista){
                 <h3>${producto.nombre}</h3>
                
             ${
-                producto.medida
+                producto.medida && !(tieneCartaPintura && tieneVariantes)
                 ? `
                 <div class="codigo">
                     Opciones: ${producto.medida}
@@ -368,10 +650,11 @@ function mostrarProductos(lista){
     `
     <div class="campoMedida">
 
-        <label>Opciones</label>
+        <label>${tieneCartaPintura ? "Color" : "Opciones"}</label>
 
         <select
             class="selectorMedida"
+            aria-label="${tieneCartaPintura ? "Color" : "Opciones"}"
             data-nombre="${producto.nombre}">
             
             ${
@@ -459,6 +742,7 @@ function mostrarProductos(lista){
         `;
 
         mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
+        if(tieneCartaPintura) agregarCartaPintura(tarjeta, producto.codigo);
 
         const boton =
             tarjeta.querySelector(
@@ -570,6 +854,7 @@ function mostrarProductos(lista){
                         `Código: ${selector.value}`;
 
                     boton.dataset.codigo = selector.value;
+                    actualizarTonoPintura(tarjeta, selector.value);
 
                     // actualizar medida en el boton (texto de la option)
                     const opt = selector.options[selector.selectedIndex];

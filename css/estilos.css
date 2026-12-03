@@ -899,3 +899,71 @@ footer h2{
     line-height: 1.7;
     font-size: 14px;
 }
+
+.pintura-tono {
+    align-self: flex-start;
+    margin-bottom: 8px;
+    padding: 5px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.pintura-carta {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.pintura-carta summary {
+    color: #003464;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pintura-carta summary:focus-visible {
+    outline: 2px solid #005386;
+    outline-offset: 3px;
+}
+
+.pintura-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(104px, 100%), 1fr));
+    gap: 8px;
+    list-style: none;
+    margin: 10px 0;
+    padding: 0;
+}
+
+.pintura-muestra {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #26374b;
+    font-size: 12px;
+    line-height: 1.25;
+}
+
+.pintura-recuadro {
+    flex: 0 0 24px;
+    height: 24px;
+    border: 1px solid #8391a1;
+    border-radius: 5px;
+}
+
+.pintura-transparente {
+    background: conic-gradient(#e2e8f0 25%, #fff 0 50%, #e2e8f0 0 75%, #fff 0) 0 0 / 10px 10px;
+}
+
+.pintura-muestra small {
+    display: block;
+    color: #526176;
+    font-size: 11px;
+}
+
+.pintura-nota {
+    color: #526176;
+    font-size: 11px;
+    line-height: 1.4;
+}
