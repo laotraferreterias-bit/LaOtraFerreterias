@@ -476,26 +476,80 @@ function crearMuestraPintura([nombre, color, codigo]) {
     return muestra;
 }
 
-function actualizarTonoPintura(tarjeta, codigo) {
-    const indicador = tarjeta.querySelector(".pintura-tono");
-    if (!indicador) return;
+const envasesPintura = {
+    // Archivo y rectángulo visible [x, y, ancho, alto] en la carta original.
+    "DG": ["dg", 120, 609, 392, 505],
+    "DIAMACRIL": ["diamacril", 73, 602, 431, 551],
+    "DIAMALUXE": ["diamaluxe", 219, 572, 419, 552],
+    "DIAMANTE": ["diamacolor", 145, 572, 391, 509],
+    "Barniz": ["barniz", 60, 515, 449, 579],
+    "D-50": ["d-50", 107, 617, 369, 480],
+    "D-500": ["d-500", 87, 574, 436, 568],
+    "DECO": ["decoflex", 114, 664, 352, 461]
+};
 
-    const [linea, indice] = tonosPinturaPorCodigo.get(String(codigo)) || [];
-    const tono = cartasPintura[linea]?.tonos[indice];
-    indicador.hidden = !tono;
-    indicador.replaceChildren(...(tono ? [crearMuestraPintura(tono)] : []));
+const fotosPinturaPorCodigo = {
+    "5725": "imagenes/5725.jpg"
+};
+
+function mostrarFotoPintura(tarjeta, producto) {
+    const codigo = String(producto.codigo);
+    const [linea, indice] = tonosPinturaPorCodigo.get(codigo) || [];
+    const carta = cartasPintura[linea];
+    if (!carta) {
+        mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
+        return;
+    }
+
+    const foto = document.createElement("div");
+    foto.className = "pintura-foto";
+
+    const envase = document.createElement("figure");
+    envase.className = "pintura-envase";
+    const recorte = document.createElement("div");
+    recorte.className = "pintura-envase-recorte";
+    recorte.setAttribute("role", "img");
+    recorte.setAttribute("aria-label", "Envase de " + carta.nombre);
+
+    const [archivo, x, y, ancho, alto] = envasesPintura[linea];
+    const anchoCarta = 2047;
+    const altoCarta = 1716;
+    recorte.style.setProperty("--proporcion-envase", ancho + " / " + alto);
+    recorte.style.setProperty("--ancho-relativo", (ancho / alto * 158) + "px");
+    recorte.style.backgroundImage = 'url("imagenes3/envase-' + archivo + '.webp")';
+    recorte.style.backgroundSize = (anchoCarta / ancho * 100) + "% " + (altoCarta / alto * 100) + "%";
+    recorte.style.backgroundPosition = (x / (anchoCarta - ancho) * 100) + "% " + (y / (altoCarta - alto) * 100) + "%";
+
+    const nota = document.createElement("figcaption");
+    nota.textContent = "Envase de referencia";
+    envase.append(recorte, nota);
+
+    const rutaPropia = fotosPinturaPorCodigo[codigo];
+    if (rutaPropia) {
+        const imagen = document.createElement("img");
+        imagen.className = "pintura-foto-propia";
+        imagen.loading = "lazy";
+        imagen.alt = [producto.nombre, producto.medida].filter(Boolean).join(" ");
+        imagen.addEventListener("load", () => envase.replaceChildren(imagen), { once: true });
+        imagen.src = rutaPropia;
+    }
+    foto.append(envase);
+
+    const tono = carta.tonos[indice];
+    if (tono) {
+        const muestra = crearMuestraPintura(tono);
+        muestra.classList.add("pintura-muestra-destacada");
+        foto.classList.add("pintura-foto-con-tono");
+        foto.append(muestra);
+    }
+
+    tarjeta.firstElementChild.replaceWith(foto);
 }
 
 function agregarCartaPintura(tarjeta, codigo) {
     const [linea] = tonosPinturaPorCodigo.get(String(codigo)) || [];
     const carta = cartasPintura[linea];
     if (!carta) return;
-
-    const indicador = document.createElement("div");
-    indicador.className = "pintura-tono";
-    indicador.setAttribute("aria-live", "polite");
-    tarjeta.querySelector(".card-body h3").after(indicador);
-    actualizarTonoPintura(tarjeta, codigo);
 
     const detalles = document.createElement("details");
     detalles.className = "pintura-carta";
@@ -741,8 +795,12 @@ function mostrarProductos(lista){
 
         `;
 
-        mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
-        if(tieneCartaPintura) agregarCartaPintura(tarjeta, producto.codigo);
+        if(tieneCartaPintura){
+            mostrarFotoPintura(tarjeta, producto);
+            agregarCartaPintura(tarjeta, producto.codigo);
+        } else {
+            mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
+        }
 
         const boton =
             tarjeta.querySelector(
@@ -854,7 +912,6 @@ function mostrarProductos(lista){
                         `Código: ${selector.value}`;
 
                     boton.dataset.codigo = selector.value;
-                    actualizarTonoPintura(tarjeta, selector.value);
 
                     // actualizar medida en el boton (texto de la option)
                     const opt = selector.options[selector.selectedIndex];
@@ -868,7 +925,9 @@ function mostrarProductos(lista){
                         boton.dataset.unidad = variante.unidad;
                     }
 
-                    if(variante){
+                    if(variante && tieneCartaPintura){
+                        mostrarFotoPintura(tarjeta, variante);
+                    } else if(variante){
                         mostrarImagenProducto(
                             tarjeta,
                             variante.nombre || producto.nombre,
