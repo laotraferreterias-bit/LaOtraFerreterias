@@ -488,6 +488,12 @@ const envasesPintura = {
     "DECO": ["decoflex", 114, 664, 352, 461]
 };
 
+const envasesPinturaCuatroLitros = {
+    "DIAMACRIL": "imagenes3/envase-diamacril-4l.webp",
+    "DIAMALUXE": "imagenes3/envase-diamaluxe-4l.webp",
+    "DIAMANTE": "imagenes3/envase-diamacolor-4l.webp"
+};
+
 const fotosPinturaPorCodigo = {
     "5725": "imagenes/5725.jpg"
 };
@@ -525,13 +531,20 @@ function mostrarFotoPintura(tarjeta, producto) {
     envase.append(recorte, nota);
 
     const rutaPropia = fotosPinturaPorCodigo[codigo];
-    if (rutaPropia) {
+    const esDeCuatroLitros = /(?:^|\s)4\s*L(?:T|ITROS?)?\b/i.test(producto.nombre);
+    const rutaEnvase = esDeCuatroLitros ? envasesPinturaCuatroLitros[linea] : undefined;
+    const rutaFoto = rutaPropia || rutaEnvase;
+
+    if (rutaFoto) {
         const imagen = document.createElement("img");
         imagen.className = "pintura-foto-propia";
-        imagen.loading = "lazy";
-        imagen.alt = [producto.nombre, producto.medida].filter(Boolean).join(" ");
-        imagen.addEventListener("load", () => envase.replaceChildren(imagen), { once: true });
-        imagen.src = rutaPropia;
+        imagen.alt = rutaPropia
+            ? [producto.nombre, producto.medida].filter(Boolean).join(" ")
+            : "Cubeta de 4 litros de " + carta.nombre;
+        imagen.addEventListener("load", () => {
+            envase.replaceChildren(imagen, ...(rutaPropia ? [] : [nota]));
+        }, { once: true });
+        imagen.src = rutaFoto;
     }
     foto.append(envase);
 
@@ -546,10 +559,23 @@ function mostrarFotoPintura(tarjeta, producto) {
     tarjeta.firstElementChild.replaceWith(foto);
 }
 
-function agregarCartaPintura(tarjeta, codigo) {
-    const [linea] = tonosPinturaPorCodigo.get(String(codigo)) || [];
+function agregarCartaPintura(tarjeta, producto) {
+    const [linea] = tonosPinturaPorCodigo.get(String(producto.codigo)) || [];
     const carta = cartasPintura[linea];
     if (!carta) return;
+
+    const presentacion = normalizarTexto(producto.nombre).replace(/\s+/g, " ");
+    const tonosRegistrados = new Set();
+    productos.forEach(item => {
+        if (item.categoria !== producto.categoria || item.subcategoria !== producto.subcategoria) return;
+
+        const tono = tonosPinturaPorCodigo.get(String(item.codigo));
+        if (tono?.[0] === linea && tono[1] >= 0 &&
+            normalizarTexto(item.nombre).replace(/\s+/g, " ") === presentacion) {
+            tonosRegistrados.add(tono[1]);
+        }
+    });
+    if (!tonosRegistrados.size) return;
 
     const detalles = document.createElement("details");
     detalles.className = "pintura-carta";
@@ -559,7 +585,7 @@ function agregarCartaPintura(tarjeta, codigo) {
 
     const lista = document.createElement("ul");
     lista.className = "pintura-lista";
-    carta.tonos.forEach(tono => {
+    carta.tonos.filter((_, i) => tonosRegistrados.has(i)).forEach(tono => {
         const elemento = document.createElement("li");
         elemento.append(crearMuestraPintura(tono));
         lista.append(elemento);
@@ -567,7 +593,7 @@ function agregarCartaPintura(tarjeta, codigo) {
 
     const nota = document.createElement("p");
     nota.className = "pintura-nota";
-    nota.textContent = "Tonos aproximados. Los colores para cotizar están en las opciones de esta presentación.";
+    nota.textContent = "Tonos aproximados de esta presentación.";
     detalles.append(resumen, lista, nota);
     tarjeta.querySelector(".card-body").append(detalles);
 }
@@ -797,7 +823,7 @@ function mostrarProductos(lista){
 
         if(tieneCartaPintura){
             mostrarFotoPintura(tarjeta, producto);
-            agregarCartaPintura(tarjeta, producto.codigo);
+            agregarCartaPintura(tarjeta, producto);
         } else {
             mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
         }
