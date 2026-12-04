@@ -1364,3 +1364,98 @@ main {
     background: white;
     border-top: 0;
 }
+
+footer .sucursales {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1120px;
+    margin: 0 auto 32px;
+    text-align: left;
+}
+
+footer .sucursal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(16px, 2vw, 24px);
+    border: 1px solid #d9e3eb;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 4px 12px #041e301f;
+    color: var(--tinta);
+}
+
+footer .sucursal:hover { transform: none; }
+
+footer .sucursal h3 {
+    color: var(--azul);
+    font-size: 22px;
+    margin: 0;
+}
+
+footer .sucursal p { margin: 0; }
+footer .sucursal .sucursal-ciudad {
+    color: var(--naranja);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.sucursal-telefono {
+    color: var(--azul);
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sucursal-mapa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding: 10px 12px;
+    border: 1px solid #d95e08;
+    border-radius: 8px;
+    color: var(--naranja);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sucursal-direccion,
+.sucursal-telefono { margin-bottom: 8px; }
+.sucursal-mapa:hover { background: #fff0e3; }
+
+@media (max-width: 780px) {
+    footer .sucursales { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+    footer .sucursales { grid-template-columns: minmax(0, 1fr); }
+}
+
+.card:has(> img:is(
+    [src="imagenes4/3596.jpg"], [src="imagenes4/3597.jpg"], [src="imagenes4/3598.jpg"],
+    [src="imagenes4/3600.jpg"], [src="imagenes4/3601.jpg"], [src="imagenes4/3602.jpg"],
+    [src="imagenes4/3662.jpg"], [src="imagenes4/4220.jpg"], [src="imagenes4/4224.jpg"]
+)) {
+    position: relative;
+}
+
+.card:has(> img:is(
+    [src="imagenes4/3596.jpg"], [src="imagenes4/3597.jpg"], [src="imagenes4/3598.jpg"],
+    [src="imagenes4/3600.jpg"], [src="imagenes4/3601.jpg"], [src="imagenes4/3602.jpg"],
+    [src="imagenes4/3662.jpg"], [src="imagenes4/4220.jpg"], [src="imagenes4/4224.jpg"]
+))::before {
+    content: "Imagen de referencia";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    border-radius: 4px;
+    padding: 3px 6px;
+    background: white;
+    color: var(--tinta);
+    font-size: 10px;
+    font-weight: 700;
+}
