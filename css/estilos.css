@@ -1018,3 +1018,349 @@ footer h2{
     font-size: 11px;
     line-height: 1.4;
 }
+
+/* Catálogo */
+:root {
+    --azul: #063450;
+    --tinta: #0b1a32;
+    --naranja: #b84b00;
+    --borde: #d8e0e8;
+}
+
+body {
+    background: #f0f4f8;
+    color: var(--tinta);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+header {
+    background: var(--azul);
+    padding: 18px clamp(16px, 2vw, 32px);
+    gap: 20px;
+    box-shadow: none;
+}
+
+header div {
+    border-left: 2px solid #c0d0dd;
+    padding-left: 20px;
+}
+
+header h1 {
+    font-size: clamp(17px, 2.4vw, 34px);
+    line-height: 1.15;
+}
+
+header p {
+    font-size: clamp(12px, 1.25vw, 17px);
+    font-weight: 400;
+}
+
+.logo {
+    height: clamp(46px, 5vw, 68px);
+    width: auto;
+    border-radius: 4px;
+    background: white;
+}
+
+#abrirCarrito,
+.busqueda button {
+    border: 0;
+    border-radius: 8px;
+    background: var(--naranja);
+    color: white;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#abrirCarrito {
+    position: static;
+    z-index: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+#abrirCarrito:hover,
+.busqueda button:hover {
+    background: #983e00;
+    transform: none;
+    box-shadow: none;
+}
+
+#contadorMovil {
+    background: white;
+    color: var(--naranja);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 12px;
+}
+
+.busqueda {
+    margin: 0;
+    border-radius: 0;
+    padding: 22px clamp(12px, 2vw, 32px);
+    background: #e3ebf2;
+    box-shadow: none;
+}
+
+.busqueda form {
+    max-width: 1536px;
+    margin-inline: auto;
+    padding: 4px;
+    display: flex;
+    gap: 6px;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    box-shadow: 0 4px 9px #06345016;
+}
+
+#buscador {
+    min-width: 0;
+    background: white;
+    border-color: transparent;
+}
+
+#buscador::placeholder {
+    color: #5b6675;
+}
+
+main {
+    gap: clamp(14px, 2vw, 26px);
+    padding: 24px clamp(12px, 1.5vw, 24px);
+}
+
+.filtros {
+    width: clamp(200px, 20vw, 280px);
+    padding: 0;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    align-self: flex-start;
+    overflow: hidden;
+}
+
+.filtros h2 {
+    background: var(--azul);
+    color: white;
+    padding: 13px 16px;
+    font-size: 19px;
+}
+
+#categorias {
+    padding-block: 8px;
+}
+
+.grupoCategoria {
+    border: 0;
+}
+
+.btnCategoria {
+    text-align: left;
+    gap: 8px;
+    padding: 13px 16px;
+    font-size: 14px;
+    color: var(--tinta);
+}
+
+.btnCategoria.activa {
+    color: #713100;
+    background: #fff0e3;
+    border-left-color: #eb710e;
+    padding-left: 12px;
+}
+
+.catalogo {
+    padding: 0;
+}
+
+.encabezadoCatalogo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    min-height: 44px;
+    margin-bottom: 20px;
+}
+
+.encabezadoCatalogo h2 {
+    font-family: Poppins, Inter, system-ui, sans-serif;
+    font-size: clamp(22px, 2.5vw, 35px);
+    letter-spacing: -.025em;
+}
+
+.encabezadoCatalogo label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+#ordenCatalogo {
+    border: 1px solid #aab7c6;
+    border-radius: 8px;
+    padding: 8px;
+    font: inherit;
+    color: inherit;
+    background: white;
+}
+
+#productos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.card {
+    padding: 12px;
+    border-color: var(--borde);
+    box-shadow: 0 2px 5px #0634500c;
+    transition: box-shadow .2s;
+}
+
+.card:hover {
+    transform: none;
+    border-color: #aab7c6;
+    box-shadow: 0 4px 12px #0634501c;
+}
+
+.card > img,
+.card > .sin-imagen {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: #f0f2f4;
+}
+
+.card-body {
+    padding: 10px 0 2px;
+}
+
+.card h3 {
+    min-height: 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.codigo {
+    color: #526070;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.card-footer {
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.card button {
+    border: 2px solid #d95e08;
+    background: white;
+    color: var(--naranja);
+    padding: 8px;
+    box-shadow: none;
+}
+
+.card button:hover {
+    background: #fff0e3;
+    box-shadow: none;
+    transform: none;
+}
+
+.card .btnInfo {
+    border: 1px solid var(--borde);
+    color: var(--azul);
+}
+
+#paginacion[hidden] {
+    display: none;
+}
+
+.estadoCatalogo {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border-radius: 12px;
+    background: white;
+}
+
+:focus-visible {
+    outline: 3px solid #1474b7;
+    outline-offset: 2px;
+}
+
+@media (max-width: 1120px) {
+    #productos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 930px) {
+    #productos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    header { gap: 10px; }
+    header div { padding-left: 10px; }
+    #abrirCarrito { font-size: 12px; padding: 8px; gap: 4px; }
+    .busqueda { padding-block: 12px; }
+    #buscador { padding-inline: 8px; }
+    main { padding-top: 12px; }
+    .filtros { width: min(280px, 90vw); overflow-y: auto; }
+    #abrirFiltros {
+        position: static;
+        align-self: flex-start;
+        border: 1px solid var(--borde);
+        border-radius: 8px;
+        box-shadow: none;
+        padding: 8px 12px;
+    }
+    .encabezadoCatalogo { margin-bottom: 12px; }
+    #productos { gap: 10px; }
+    .card { padding: 8px; }
+    #paginacion { gap: 8px; }
+    #paginacion button { padding: 8px; }
+}
+
+@media (max-width: 360px) {
+    #productos { grid-template-columns: minmax(0, 1fr); }
+}
+
+.busqueda form {
+    position: relative;
+}
+
+.busqueda form::before,
+.busqueda form::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+.busqueda form::before {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #6b7887;
+    border-radius: 50%;
+    top: calc(50% - 10px);
+    left: 17px;
+}
+
+.busqueda form::after {
+    width: 9px;
+    height: 2px;
+    background: #6b7887;
+    transform: rotate(45deg);
+    top: calc(50% + 5px);
+    left: 29px;
+}
+
+#buscador { padding-left: 40px; }
+
+.card-footer {
+    background: white;
+    border-top: 0;
+}

@@ -9,7 +9,10 @@ let paginaActual = 1;
 // nica en serio este js lo hice medio a la rápida xddd
 // agarra el json de productos y ya
 fetch("data/productos.json")
-.then(res => res.json())
+.then(res => {
+    if(!res.ok) throw new Error("No se pudo cargar el catálogo");
+    return res.json();
+})
 .then(data => {
 
     productos = data;
@@ -24,6 +27,10 @@ fetch("data/productos.json")
 .catch(error => {
 
     console.error(error);
+    const estado = document.createElement("p");
+    estado.className = "estadoCatalogo";
+    estado.textContent = "No se pudo cargar el catálogo. Vuelve a cargar la página.";
+    document.getElementById("productos").replaceChildren(estado);
 
 });
 // hace los botones de categorias y subcats, na mas
@@ -40,7 +47,7 @@ function crearBotonesCategorias(){
     document.createElement("button");
 
     btnTodos.textContent =
-    "TODOS LOS PRODUCTOS";
+    "Todos los productos";
 
     btnTodos.className =
     "btnCategoria";
@@ -76,7 +83,15 @@ function crearBotonesCategorias(){
     ].sort();
 
 
-    categorias.forEach(cat => {
+    const categoriasPrincipales = [
+        "HERRAMIENTAS MANUALES", "TORNILLOS", "PLOMERIA", "ILUMINACION", "BOMBAS DE AGUA"
+    ];
+    const ordenCategorias = [
+        ...categoriasPrincipales.filter(cat => categorias.includes(cat)),
+        ...categorias.filter(cat => !categoriasPrincipales.includes(cat))
+    ];
+
+    ordenCategorias.forEach(cat => {
 
         const grupo =
         document.createElement("div");
@@ -92,7 +107,7 @@ function crearBotonesCategorias(){
         "btnCategoria";
 
         boton.innerHTML = `
-    <span>${cat}</span>
+    <span>${nombreCategoria(cat)}</span>
     <span>
         ${
             categoriaSeleccionada === cat
@@ -216,12 +231,37 @@ function crearBotonesCategorias(){
 
 }
 // checa que productos entran en la pagina y los muestra, para que no queden mal contados
+const etiquetasCategorias = {
+    "TORNILLOS": "Tornillería",
+    "PLOMERIA": "Plomería",
+    "ILUMINACION": "Iluminación",
+    "HERRAMIENTAS MANUALES": "Herramientas manuales",
+    "HERRAMIENTAS ELECTRICAS": "Herramientas eléctricas",
+    "BOMBAS DE AGUA": "Bombas de agua",
+    "MEDICION": "Medición",
+    "CERRAJERIA": "Cerrajería",
+    "FIJACION": "Fijación"
+};
+
+function nombreCategoria(categoria){
+    return etiquetasCategorias[categoria] || categoria.charAt(0) + categoria.slice(1).toLowerCase();
+}
+
 function mostrarProductosPagina(){
+    document.getElementById("tituloCatalogo").textContent = categoriaSeleccionada
+        ? nombreCategoria(categoriaSeleccionada)
+        : "Todos los productos";
 
     // Agrupar una sola vez para que la paginación sea correcta
     productosAgrupados = agruparProductos(
         productosFiltrados
     );
+
+    const orden = document.getElementById("ordenCatalogo").value;
+    if(orden !== "relevancia"){
+        const direccion = orden === "asc" ? 1 : -1;
+        productosAgrupados.sort((a, b) => direccion * a.nombre.localeCompare(b.nombre, "es"));
+    }
 
     const inicio =
         (paginaActual - 1) *
@@ -598,14 +638,14 @@ function agregarCartaPintura(tarjeta, producto) {
     tarjeta.querySelector(".card-body").append(detalles);
 }
 
-const carpetasImagenes = ["imagenes", "imagenes2", "imagenes3"];
+const carpetasImagenes = ["imagenes", "imagenes2", "imagenes3", "imagenes4"];
 
 function resolverRutasImagen(rutaImagen){
 
     const ruta = String(rutaImagen || "").trim();
     if(!ruta) return [];
 
-    const local = ruta.match(/^(?:\.\/|\/+)?(imagenes[23]?)\/(.+)$/);
+    const local = ruta.match(/^(?:\.\/|\/+)?(imagenes[2-9]?|imagenes[1-9][0-9]+)\/(.+)$/);
     if(!local) return [ruta];
 
     const [, carpetaOriginal, archivo] = local;
@@ -678,6 +718,14 @@ function mostrarProductos(lista){
 
     contenedor.innerHTML = "";
 
+    if(lista.length === 0){
+        const estado = document.createElement("p");
+        estado.className = "estadoCatalogo";
+        estado.textContent = "No encontramos productos con esta búsqueda.";
+        contenedor.appendChild(estado);
+        return;
+    }
+
     lista.forEach(producto => {
 
     const tieneVariantes =
@@ -710,7 +758,7 @@ function mostrarProductos(lista){
                 <h3>${producto.nombre}</h3>
                
             ${
-                producto.medida && !(tieneCartaPintura && tieneVariantes)
+                producto.medida && !tieneVariantes
                 ? `
                 <div class="codigo">
                     Opciones: ${producto.medida}
@@ -720,8 +768,7 @@ function mostrarProductos(lista){
             }
 
             <div class="codigo">
-                Categoria:
-                ${producto.categoria}
+                Categoría: ${nombreCategoria(producto.categoria)}
             </div>
 
             ${
@@ -802,7 +849,7 @@ function mostrarProductos(lista){
                     }"
                     data-unidad="${producto.unidad || ''}"
                     data-medida="${producto.medida || ''}">
-                        Agregar
+                        + Agregar
                 </button>
                 ${
                     tieneInfo
@@ -957,7 +1004,7 @@ function mostrarProductos(lista){
                         mostrarImagenProducto(
                             tarjeta,
                             variante.nombre || producto.nombre,
-                            variante.imagen || producto.imagen
+                            variante.imagen
                         );
                     }
 
@@ -1224,11 +1271,12 @@ function actualizarPaginacion(){
     }
 
     const totalPaginas =
-    Math.ceil(
+    Math.max(1, Math.ceil(
         productosAgrupados.length
         /
         PRODUCTOS_POR_PAGINA
-    );
+    ));
+    paginacion.hidden = totalPaginas <= 1;
 
     paginacion.innerHTML = `
 
@@ -1447,6 +1495,17 @@ function aplicarFiltros(){
 
 }
 
+document.getElementById("formBusqueda").addEventListener("submit", evento => {
+    evento.preventDefault();
+    aplicarFiltros();
+    document.getElementById("tituloCatalogo").scrollIntoView({block: "nearest"});
+});
+
+document.getElementById("ordenCatalogo").addEventListener("change", () => {
+    paginaActual = 1;
+    mostrarProductosPagina();
+});
+
 document
 .getElementById("buscador")
 .addEventListener(
@@ -1511,47 +1570,29 @@ const url =
     );
 
 }
-const abrirCarrito =
-document.getElementById(
-    "abrirCarrito"
-);
+const abrirCarrito = document.getElementById("abrirCarrito");
+const cerrarCarrito = document.getElementById("cerrarCarrito");
+const panelCarrito = document.getElementById("carrito");
 
-const cerrarCarrito =
-document.getElementById(
-    "cerrarCarrito"
-);
-
-if(abrirCarrito){
-
-    abrirCarrito.addEventListener(
-        "click",
-        () => {
-
-            document
-            .getElementById("carrito")
-            .classList
-            .add("abierto");
-
-        }
-    );
-
+function cambiarEstadoCarrito(abierto){
+    panelCarrito.classList.toggle("abierto", abierto);
+    panelCarrito.inert = !abierto;
+    abrirCarrito.setAttribute("aria-expanded", String(abierto));
+    if(abierto){
+        cerrarCarrito.focus();
+    } else {
+        abrirCarrito.focus();
+    }
 }
 
-if(cerrarCarrito){
+abrirCarrito.addEventListener("click", () => cambiarEstadoCarrito(true));
+cerrarCarrito.addEventListener("click", () => cambiarEstadoCarrito(false));
+document.addEventListener("keydown", evento => {
+    if(evento.key === "Escape" && panelCarrito.classList.contains("abierto")){
+        cambiarEstadoCarrito(false);
+    }
+});
 
-    cerrarCarrito.addEventListener(
-        "click",
-        () => {
-
-            document
-            .getElementById("carrito")
-            .classList
-            .remove("abierto");
-
-        }
-    );
-
-}// Lanza confeti y hace rebotar el boton del carrito cuando agregas algo, puro tiktok vibes
 function lanzarConfetiCarrito(){
 
     const boton =
