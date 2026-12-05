@@ -1436,6 +1436,7 @@ footer .sucursal .sucursal-ciudad {
 }
 
 .card:has(> img:is(
+    .imagen-referencia,
     [src^="imagenes4/referencia-"],
     [src="imagenes4/3596.jpg"], [src="imagenes4/3597.jpg"], [src="imagenes4/3598.jpg"],
     [src="imagenes4/3600.jpg"], [src="imagenes4/3601.jpg"], [src="imagenes4/3602.jpg"],
@@ -1445,6 +1446,7 @@ footer .sucursal .sucursal-ciudad {
 }
 
 .card:has(> img:is(
+    .imagen-referencia,
     [src^="imagenes4/referencia-"],
     [src="imagenes4/3596.jpg"], [src="imagenes4/3597.jpg"], [src="imagenes4/3598.jpg"],
     [src="imagenes4/3600.jpg"], [src="imagenes4/3601.jpg"], [src="imagenes4/3602.jpg"],
