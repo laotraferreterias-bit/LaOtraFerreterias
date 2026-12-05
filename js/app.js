@@ -8,7 +8,7 @@ let subcategoriaSeleccionada = "";
 let paginaActual = 1;
 // nica en serio este js lo hice medio a la rápida xddd
 // agarra el json de productos y ya
-fetch("data/productos.json?v=fotos-bombas-siemens")
+fetch("data/productos.json?v=bombas-sum-sola")
 .then(res => {
     if(!res.ok) throw new Error("No se pudo cargar el catálogo");
     return res.json();
