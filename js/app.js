@@ -8,7 +8,7 @@ let subcategoriaSeleccionada = "";
 let paginaActual = 1;
 // nica en serio este js lo hice medio a la rápida xddd
 // agarra el json de productos y ya
-fetch("data/productos.json")
+fetch("data/productos.json?v=categorias-dic-2026")
 .then(res => {
     if(!res.ok) throw new Error("No se pudo cargar el catálogo");
     return res.json();
@@ -16,6 +16,12 @@ fetch("data/productos.json")
 .then(data => {
 
     productos = data;
+    const codigosVigentes = new Set(productos.map(producto => String(producto.codigo)));
+    const carritoVigente = carrito.filter(item => codigosVigentes.has(String(item.codigo)));
+    if(carritoVigente.length !== carrito.length){
+        carrito = carritoVigente;
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+    }
     productosFiltrados = [...productos];
 
     crearBotonesCategorias();
