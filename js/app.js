@@ -8,7 +8,7 @@ let subcategoriaSeleccionada = "";
 let paginaActual = 1;
 // nica en serio este js lo hice medio a la rápida xddd
 // agarra el json de productos y ya
-fetch("data/productos.json?v=categorias-dic-2026")
+fetch("data/productos.json?v=fotos-referencia-dic")
 .then(res => {
     if(!res.ok) throw new Error("No se pudo cargar el catálogo");
     return res.json();
@@ -549,7 +549,7 @@ function mostrarFotoPintura(tarjeta, producto) {
     const [linea, indice] = tonosPinturaPorCodigo.get(codigo) || [];
     const carta = cartasPintura[linea];
     if (!carta) {
-        mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
+        mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen, producto.imagenReferencia);
         return;
     }
 
@@ -662,7 +662,7 @@ function resolverRutasImagen(rutaImagen){
 
 }
 
-function mostrarImagenProducto(tarjeta, nombre, rutaImagen){
+function mostrarImagenProducto(tarjeta, nombre, rutaImagen, esReferencia = false){
 
     const rutas = resolverRutasImagen(rutaImagen);
     const sinImagen = document.createElement("div");
@@ -677,7 +677,8 @@ function mostrarImagenProducto(tarjeta, nombre, rutaImagen){
 
     const imagen = document.createElement("img");
     imagen.loading = "lazy";
-    imagen.alt = nombre;
+    imagen.alt = esReferencia ? nombre + " (imagen de referencia)" : nombre;
+    imagen.classList.toggle("imagen-referencia", Boolean(esReferencia));
 
     let indice = 0;
     imagen.addEventListener("error", () => {
@@ -878,7 +879,7 @@ function mostrarProductos(lista){
             mostrarFotoPintura(tarjeta, producto);
             agregarCartaPintura(tarjeta, producto);
         } else {
-            mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen);
+            mostrarImagenProducto(tarjeta, producto.nombre, producto.imagen, producto.imagenReferencia);
         }
 
         const boton =
@@ -1010,7 +1011,8 @@ function mostrarProductos(lista){
                         mostrarImagenProducto(
                             tarjeta,
                             variante.nombre || producto.nombre,
-                            variante.imagen
+                            variante.imagen,
+                            variante.imagenReferencia
                         );
                     }
 
