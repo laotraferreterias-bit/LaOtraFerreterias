@@ -8,7 +8,7 @@ let subcategoriaSeleccionada = "";
 let paginaActual = 1;
 // nica en serio este js lo hice medio a la rápida xddd
 // agarra el json de productos y ya
-fetch("data/productos.json?v=fotos-referencia-dic")
+fetch("data/productos.json?v=referencias-restantes-dic")
 .then(res => {
     if(!res.ok) throw new Error("No se pudo cargar el catálogo");
     return res.json();
@@ -644,7 +644,7 @@ function agregarCartaPintura(tarjeta, producto) {
     tarjeta.querySelector(".card-body").append(detalles);
 }
 
-const carpetasImagenes = ["imagenes", "imagenes2", "imagenes3", "imagenes4"];
+const carpetasImagenes = ["imagenes", "imagenes2", "imagenes3", "imagenes4", "imagenes5"];
 
 function resolverRutasImagen(rutaImagen){
 
