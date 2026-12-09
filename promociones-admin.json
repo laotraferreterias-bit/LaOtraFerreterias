@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "codigo": "8286",
+    "titulo": "Descuento de ventilador ADIR",
+    "detalle": "$690",
+    "inicio": "2026-12-09",
+    "fin": "2026-12-31",
+    "activa": true,
+    "id": "8c521dfc-e495-45c4-ba95-333bb94af5e8"
+  }
+]
