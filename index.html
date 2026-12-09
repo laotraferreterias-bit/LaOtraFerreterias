@@ -12,6 +12,21 @@
     <link rel="stylesheet"
           href="css/estilos.css?v=fotos-referencia-dic">
 
+<style>
+        #abrirPromociones { background:#fff; color:#0a3550; border:1px solid #fff; border-radius:10px; padding:.65rem .9rem; font:inherit; font-weight:700; cursor:pointer; }
+        #promocionesCatalogo { width:min(44rem,calc(100% - 2rem)); max-height:85vh; border:0; border-radius:16px; padding:clamp(1rem,4vw,2rem); color:#0a3550; background:#fff; }
+        #promocionesCatalogo::backdrop { background:#08273eb8; }
+        #cabeceraPromociones { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+        #cabeceraPromociones h2 { margin:0; }
+        #promosOferta { display:grid; gap:.8rem; margin-block:1rem; }
+        #promosOferta article { padding:1rem; border:1px solid #c7d8e3; border-radius:10px; background:#f3f7fa; overflow-wrap:anywhere; }
+        #promosOferta article h3, #promosOferta article p { margin:0 0 .4rem; }
+        #promosOferta ul { max-height:16rem; overflow:auto; margin-block:.6rem 0; padding-inline-start:1.4rem; }
+        #promosOferta button, #cerrarPromociones { padding:.45rem .7rem; font:inherit; color:#0a3550; background:#fff; border:1px solid #9cb4c4; border-radius:7px; cursor:pointer; }
+        #promosOferta summary { cursor:pointer; font-weight:700; }
+        #promosOferta li { margin-block:.35rem; }
+        @media(max-width:640px) { body > header { flex-wrap:wrap; } }
+    </style>
 </head>
 
 <body>
@@ -29,11 +44,20 @@
 
     </div>
 
+<button id="abrirPromociones" type="button" aria-haspopup="dialog">Promociones activas</button>
     <button id="abrirCarrito" type="button" aria-controls="carrito" aria-expanded="false">
         <span aria-hidden="true">🛒</span> Mi cotización <span id="contadorMovil">0</span>
     </button>
 </header>
 
+<dialog id="promocionesCatalogo" aria-labelledby="tituloPromociones">
+    <div id="cabeceraPromociones">
+        <h2 id="tituloPromociones">Promociones activas</h2>
+        <form method="dialog"><button id="cerrarPromociones" autofocus>Cerrar</button></form>
+    </div>
+    <p id="estadoPromociones" role="status"></p>
+    <div id="promosOferta"></div>
+</dialog>
 <section class="busqueda" aria-label="Búsqueda de productos">
     <form id="formBusqueda" role="search">
         <input type="search" id="buscador" aria-label="Buscar producto por nombre o clave"
@@ -222,6 +246,78 @@
 
 <script src="js/app.js?v=catalogo-raiz"></script>
 
+<script>
+(() => {
+    const dialogo = document.getElementById("promocionesCatalogo");
+    const estado = document.getElementById("estadoPromociones");
+    const ofertas = document.getElementById("promosOferta");
+    const zona = "America/Mexico_City";
+    const fechaLocal = new Intl.DateTimeFormat("en-CA", { timeZone: zona, year: "numeric", month: "2-digit", day: "2-digit" });
+    const fechaVisible = new Intl.DateTimeFormat("es-MX", { timeZone: "UTC", dateStyle: "long" });
+    const normalizar = codigo => String(codigo ?? "").normalize("NFKC").trim().toUpperCase();
+
+    function texto(etiqueta, contenido) {
+        const elemento = document.createElement(etiqueta);
+        elemento.textContent = contenido;
+        return elemento;
+    }
+
+    function tarjeta(oferta, fichas) {
+        const codigos = [...new Set((Array.isArray(oferta.codigos) ? oferta.codigos : [oferta.codigo]).map(normalizar))];
+        const relacionados = codigos.filter(codigo => fichas.has(codigo));
+        const articulo = texto("article", "");
+        articulo.append(texto("h3", oferta.titulo));
+        if (oferta.detalle) articulo.append(texto("p", oferta.detalle));
+        if (oferta.fin) articulo.append(texto("p", "Hasta el " + fechaVisible.format(new Date(oferta.fin + "T00:00:00Z"))));
+        if (relacionados.length) {
+            const detalles = texto("details", "");
+            detalles.append(texto("summary", "Ver productos (" + relacionados.length + ")"));
+            detalles.addEventListener("toggle", () => {
+                if (!detalles.open || detalles.querySelector("ul")) return;
+                const lista = texto("ul", "");
+                for (const codigo of relacionados) {
+                    const li = texto("li", "");
+                    const boton = texto("button", fichas.get(codigo).nombre + " · " + codigo);
+                    boton.type = "button";
+                    boton.onclick = () => {
+                        dialogo.close();
+                        categoriaSeleccionada = "";
+                        subcategoriaSeleccionada = "";
+                        document.getElementById("buscador").value = codigo;
+                        crearBotonesCategorias();
+                        document.getElementById("formBusqueda").requestSubmit();
+                    };
+                    li.append(boton);
+                    lista.append(li);
+                }
+                detalles.append(lista);
+            });
+            articulo.append(detalles);
+        }
+        return articulo;
+    }
+
+    document.getElementById("abrirPromociones").onclick = async () => {
+        dialogo.showModal();
+        ofertas.replaceChildren();
+        estado.textContent = "Buscando promociones…";
+        try {
+            const respuesta = await fetch("./promociones-admin.json", { cache:"no-cache" });
+            const registros = respuesta.status === 404 ? [] : await respuesta.json();
+            if ((!respuesta.ok && respuesta.status !== 404) || !Array.isArray(registros)) throw Error();
+            const partes = Object.fromEntries(fechaLocal.formatToParts(new Date()).map(p => [p.type, p.value]));
+            const hoy = [partes.year, partes.month, partes.day].join("-");
+            const vigentes = registros.filter(p => p?.activa === true && (!p.inicio || p.inicio <= hoy) && (!p.fin || p.fin >= hoy));
+            const fichas = new Map(productos.map(p => [normalizar(p.codigo), p]));
+            const tarjetas = vigentes.map(p => tarjeta(p, fichas));
+            ofertas.replaceChildren(...tarjetas);
+            estado.textContent = tarjetas.length ? "" : "Por el momento no hay promociones activas.";
+        } catch {
+            estado.textContent = "No se pudieron cargar las promociones. Intenta de nuevo.";
+        }
+    };
+})();
+</script>
 </body>
 
 </html>
