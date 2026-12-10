@@ -41545,12 +41545,13 @@
     "unidad2": "",
     "categoria": "HERRAMIENTAS MANUALES",
     "subcategoria": "Transporte y elevación",
-    "imagen": "imagenes/4055.jpg",
+    "imagen": "imagenes2/c0f582fda1ec63ba0cf89a5c0ddfc718bf8b0beaf0519518c7a66e1988bff845.webp",
     "complemento0": "",
     "complemento1": "",
     "complemento2": "",
     "complemento3": "",
-    "complemento4": ""
+    "complemento4": "",
+    "imagenReferencia": false
   },
   {
     "codigo": "7004",
@@ -47985,12 +47986,13 @@
     "unidad2": "",
     "categoria": "VARIOS",
     "subcategoria": "Artículos por identificar",
-    "imagen": "imagenes/2320.jpg",
+    "imagen": "imagenes2/2f3cd7391a168ae2c939b1becdedb9d5de39d97d16a0ae36895f629fc35692f4.webp",
     "complemento0": "",
     "complemento1": "",
     "complemento2": "",
     "complemento3": "",
-    "complemento4": ""
+    "complemento4": "",
+    "imagenReferencia": false
   },
   {
     "codigo": "1057",
@@ -57011,12 +57013,13 @@
     "unidad2": "",
     "categoria": "HERRAMIENTAS MANUALES",
     "subcategoria": "Accesorios y almacenamiento",
-    "imagen": "imagenes/4650.jpg",
+    "imagen": "imagenes2/d50967db59f07533ab05823b1dc89cfcedb7e6a4c52dd4197290e9d01aac39af.webp",
     "complemento0": "",
     "complemento1": "",
     "complemento2": "",
     "complemento3": "",
-    "complemento4": ""
+    "complemento4": "",
+    "imagenReferencia": false
   },
   {
     "codigo": "4994",
@@ -72836,12 +72839,13 @@
     "unidad2": "",
     "categoria": "ELECTRICIDAD",
     "subcategoria": "Cableado y canalización",
-    "imagen": "imagenes4/4709.jpg",
+    "imagen": "imagenes2/ae3a4d693571886cb69832832c7cabebd3405b214894b5a4b5c67d29af8aab69.webp",
     "complemento0": "",
     "complemento1": "",
     "complemento2": "",
     "complemento3": "",
-    "complemento4": ""
+    "complemento4": "",
+    "imagenReferencia": false
   },
   {
     "codigo": "4797",
@@ -73213,12 +73217,13 @@
     "unidad2": "",
     "categoria": "JARDIN",
     "subcategoria": "TIJERA",
-    "imagen": "imagenes/3940.jpg",
+    "imagen": "imagenes2/75612e632e4f890adedef8651506ba2ccc3887abae5ca1a2659cab5d7e0aec85.webp",
     "complemento0": "Referencia: CNX. TIJ8-01",
     "complemento1": "",
     "complemento2": "",
     "complemento3": "",
-    "complemento4": ""
+    "complemento4": "",
+    "imagenReferencia": false
   },
   {
     "codigo": "3845",
