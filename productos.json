@@ -457,8 +457,8 @@
   },
   {
     "codigo": "4279",
-    "nombre": "Aceite 2T Stihl 20/1 132.5 oz 400 ML",
-    "medida": "",
+    "nombre": "Aceite 2T Stihl",
+    "medida": "400ML",
     "unidad": "PIEZA",
     "unidad2": "",
     "categoria": "ACEITE",
@@ -468,12 +468,13 @@
     "complemento1": "",
     "complemento2": "",
     "complemento3": "",
-    "complemento4": ""
+    "complemento4": "",
+    "imagenReferencia": false
   },
   {
     "codigo": "6857",
-    "nombre": "Aceite 2T Stihl 5/1 3.4 oz 100 ML",
-    "medida": "",
+    "nombre": "Aceite 2T Stihl",
+    "medida": "100ML",
     "unidad": "PZ",
     "unidad2": "",
     "categoria": "ACEITE",
@@ -483,7 +484,8 @@
     "complemento1": "",
     "complemento2": "",
     "complemento3": "",
-    "complemento4": ""
+    "complemento4": "",
+    "imagenReferencia": false
   },
   {
     "codigo": "6167",
